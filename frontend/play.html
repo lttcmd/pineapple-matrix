@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vs. Model</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="playPage round1Page">
+    <div class="app">
+      <header class="header">
+        <div class="controls">
+          <a class="panelBtn" href="/">← Back</a>
+          <div class="panelTitle" id="pageTitle" style="flex: 0 0 auto;">▶ vs. Model</div>
+          <label class="deal0Label" for="seedInput">Seed</label>
+          <input id="seedInput" class="deal0Input deal0InputSmall" type="number" step="1" value="123" />
+          <label class="deal0Label" for="botStrength" style="margin-left:8px;">Bot</label>
+          <select id="botStrength" class="deal0Input" style="padding:2px 6px;min-width:0;">
+            <option value="0">Fast</option>
+            <option value="30" selected>Normal (30)</option>
+            <option value="80">Strong (80)</option>
+            <option value="150">Deep (150)</option>
+          </select>
+          <span id="modelStatus" style="font-size:0.78em;padding:3px 8px;border-radius:4px;background:#1a3a1a;color:#6f6;border:1px solid #2a6a2a;" title="Value net status">🧠 checking...</span>
+          <button class="acceptIndicator" id="acceptBtn" disabled aria-label="Accept round">✓</button>
+          <button class="panelBtn" id="feedbackBtn" style="background:#1a2a3a;border-color:#3a5a7a;color:#7ac;" title="Open feedback panel for this round">📝 Feedback</button>
+          <button class="panelBtn" id="autoSolveFlBtn" style="display:none;background:#c8a000;color:#fff;">🌴 Auto-Solve FL</button>
+          <button class="panelBtn" id="nextHandBtn" disabled>NEW HAND</button>
+          <div id="status" class="status"></div>
+        </div>
+      </header>
+
+      <div id="flBanner" class="flBanner hidden"></div>
+
+      <main class="main">
+        <div class="appGrid playGrid">
+          <section class="leftCol">
+            <div class="panel botLogPanel">
+              <div class="panelHeader">
+                <div class="panelTitle">Bot Decisions Log</div>
+              </div>
+              <pre id="botLog" class="stateText botLogText"></pre>
+            </div>
+            <div class="panel boardPanelWithScore">
+              <div class="panelHeader">
+                <div class="panelTitle">
+                  Model Bot
+                  <span id="botRoundBadge" style="font-size:0.78em;font-weight:400;opacity:0.7;margin-left:6px;">waiting...</span>
+                </div>
+                <div class="hint">
+                  <span id="botDiscardLabel" style="font-size:0.85em;color:#c8a000;"></span>
+                </div>
+              </div>
+              <div class="board botBoard" id="botBoard">
+                <div class="boardRow"><div class="slots slotsTop" id="botTop"></div></div>
+                <div class="boardRow"><div class="slots slotsMiddle" id="botMiddle"></div></div>
+                <div class="boardRow"><div class="slots slotsBottom" id="botBottom"></div></div>
+              </div>
+              <div id="botScoreWrap" class="scoreWrap sideScore hidden">
+                <div class="scoreTitle">Bot Score</div>
+                <div id="botScore" class="scoreBlock"></div>
+              </div>
+            </div>
+
+            <div class="panel boardPanel boardPanelWithScore">
+              <div class="panelHeader">
+                <div class="panelTitle">Player Board</div>
+                <div class="hint" id="roundLabel">Round 0</div>
+              </div>
+              <div class="board">
+                <div class="boardRow"><div class="slots slotsTop" id="playerTop"></div></div>
+                <div class="boardRow"><div class="slots slotsMiddle" id="playerMiddle"></div></div>
+                <div class="boardRow"><div class="slots slotsBottom" id="playerBottom"></div></div>
+              </div>
+              <div class="manualBoard" style="margin-top: 10px;">
+                <div class="manualRow">
+                  <div class="manualLab">Discard</div>
+                  <div id="discardTray" class="manualDrop"></div>
+                </div>
+              </div>
+              <div id="playerScoreWrap" class="scoreWrap sideScore hidden">
+                <div class="scoreTitle">Player Score</div>
+                <div id="playerScore" class="scoreBlock"></div>
+              </div>
+              <div id="scoreHint" class="recText scoreHint">Scores appear after Round 4 accept.</div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Deal</div>
+                <div class="hint" id="dealLabel">Round 0 deal (5 cards)</div>
+              </div>
+              <div id="dealTray" class="manualDrop"></div>
+            </div>
+
+            <div class="panel scoreTotalsPanel">
+              <div class="panelHeader">
+                <div class="panelTitle">Running Totals</div>
+              </div>
+              <div class="scoreTotals">
+                <div class="scoreLine"><span>PLAYER TOTAL:</span><span id="playerTotal">+0</span></div>
+                <div class="scoreLine"><span>BOT TOTAL:</span><span id="botTotal">+0</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Human feedback rating panel (shown after bot decides each round) -->
+    <div id="ratingPanel" class="ratingPanel hidden">
+      <div class="ratingPanelHeader">
+        <span class="ratingPanelTitle">Rate Bot Candidates</span>
+        <span class="ratingPanelSubtitle" id="ratingPanelStats"></span>
+        <button id="ratingPanelClose" class="ratingCloseBtn" title="Close">✕</button>
+      </div>
+      <div class="ratingPanelBody" id="ratingCandidateList"></div>
+      <div class="ratingPanelFooter">
+        <span style="font-size:0.78em;opacity:0.6;">Ratings feed directly into value net training (5× weight)</span>
+      </div>
+    </div>
+
+    <div id="endMessage" class="endMessage hidden">THANKS FOR PLAYING NINABOT</div>
+    <script>
+      // Set title based on mode before play.js loads
+      (function() {
+        const heuristic = new URLSearchParams(location.search).get("mode") === "heuristic";
+        const titleEl = document.getElementById("pageTitle");
+        const modelStatusEl = document.getElementById("modelStatus");
+        if (heuristic) {
+          document.title = "Play Heuristics";
+          if (titleEl) titleEl.textContent = "PLAY HEURISTICS";
+          if (modelStatusEl) modelStatusEl.style.display = "none";
+        } else {
+          document.title = "Play Model";
+          if (titleEl) titleEl.textContent = "PLAY MODEL";
+        }
+      })();
+    </script>
+    <script src="/static/play.js"></script>
+  </body>
+</html>

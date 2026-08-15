@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Round 0 Dealing</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="controls">
+          <a class="panelBtn" href="/">← Back to main</a>
+          <div class="panelTitle" style="flex: 0 0 auto;">Round 0 Dealing</div>
+          <label class="deal0Label" for="seedInput">Seed</label>
+          <input id="seedInput" class="deal0Input deal0InputSmall" type="number" step="1" value="123" />
+          <button class="panelBtn" id="seedBtn">Set from seed</button>
+          <button class="panelBtn" id="randomBtn">Random + Set</button>
+          <button class="panelBtn" id="solveBtn" disabled>Set (solve)</button>
+          <button class="panelBtn" id="clearBtn">Clear</button>
+          <div id="status" class="status"></div>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="appGrid">
+          <section class="leftCol">
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Selected 5</div>
+                <div class="hint" id="selectedHint">Click 5 cards below</div>
+              </div>
+              <div id="selectedCards" class="dealtCards"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Chosen placement</div>
+                <div class="hint">Top / Middle / Bottom</div>
+              </div>
+              <div class="board">
+                <div class="boardRow">
+                  <div class="slots slotsTop" id="rowTop"></div>
+                </div>
+                <div class="boardRow">
+                  <div class="slots slotsMiddle" id="rowMiddle"></div>
+                </div>
+                <div class="boardRow">
+                  <div class="slots slotsBottom" id="rowBottom"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Why (Round-0-only stats)</div>
+                <button class="panelBtn" id="copyStatsBtn">Copy</button>
+              </div>
+              <textarea id="statsText" class="stateText" readonly></textarea>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Feedback</div>
+                <div class="hint">Save 1–3 acceptable placements</div>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center; margin-top: 10px;">
+                <button class="panelBtn" id="addAcceptableBtn" disabled>Add acceptable</button>
+                <button class="panelBtn" id="clearAcceptableBtn" disabled>Clear</button>
+                <button class="panelBtn" id="saveFeedbackBtn" disabled>Save acceptable</button>
+                <button class="panelBtn" id="noneTop9Btn" disabled>None in top 9</button>
+                <div class="hint" id="feedbackHint" style="flex: 1 1 auto;"></div>
+              </div>
+              <div id="acceptableWrap" class="acceptableWrap">
+                <div class="acceptableHdr">
+                  <div class="hint" id="acceptableCount">Acceptable: 0 / 3</div>
+                </div>
+                <div id="acceptableList" class="acceptableList"></div>
+              </div>
+              <textarea
+                id="feedbackNote"
+                class="stateText feedbackNoteText"
+                placeholder="Optional note (why these are acceptable)"
+              ></textarea>
+            </div>
+          </section>
+
+          <section class="rightCol">
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Manual placement (drag cards)</div>
+                <div class="hint">Drag from pool → rows (Top cap 3)</div>
+              </div>
+              <div class="manualControls">
+                <button class="panelBtn" id="manualLoadBtn" disabled>Load from solver</button>
+                <button class="panelBtn" id="manualResetBtn" disabled>Reset to pool</button>
+              </div>
+              <div class="manualBoard">
+                <div class="manualRow">
+                  <div class="manualLab">Pool</div>
+                  <div id="manualPool" class="manualDrop"></div>
+                </div>
+                <div class="manualRow">
+                  <div class="manualLab">Top</div>
+                  <div id="manualTop" class="manualDrop"></div>
+                </div>
+                <div class="manualRow">
+                  <div class="manualLab">Middle</div>
+                  <div id="manualMiddle" class="manualDrop"></div>
+                </div>
+                <div class="manualRow">
+                  <div class="manualLab">Bottom</div>
+                  <div id="manualBottom" class="manualDrop"></div>
+                </div>
+              </div>
+              <div class="hint" id="manualHint" style="margin-top: 8px;"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Pick cards</div>
+                <div class="hint">Click to select/deselect (max 5)</div>
+              </div>
+              <div id="deckGrid" class="grid"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Fixed candidate tray (2x5) -->
+    <div id="candidateList" class="candTray"></div>
+
+    <script src="/static/round0.js"></script>
+  </body>
+</html>
+

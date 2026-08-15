@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card Synergy Matrix</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="controls">
+          <div>
+            Samples per candidate:
+            <input id="samplesInput" type="number" min="100" max="20000" step="100" value="1000" />
+          </div>
+          <a class="panelBtn" href="/fl/" target="_blank" rel="noopener noreferrer">Fantasy Land Calculator</a>
+          <a class="panelBtn" href="/static/round0.html">Round 0 Dealing</a>
+          <a class="panelBtn" href="/static/round1.html">Round 1 Placement</a>
+          <a class="panelBtn" href="/static/round2.html">Round 2 Placement</a>
+          <a class="panelBtn" href="/static/round3.html">Round 3 Placement</a>
+          <a class="panelBtn" href="/static/round4.html">Round 4 Placement</a>
+          <a class="panelBtn" href="/static/play.html" style="background:#1a5c2a;">PLAY MODEL</a>
+          <a class="panelBtn" href="/static/play.html?mode=heuristic" style="background:#2a4a1a;">PLAY HEURISTICS</a>
+          <a class="panelBtn" href="/static/bot_training.html">Bot Training</a>
+          <a class="panelBtn" href="/botvsbot" style="background:#1a3a5c;">Bot vs Bot</a>
+          <a class="panelBtn" href="/static/multiround.html">Multi-round review</a>
+          <a class="panelBtn" href="/static/rollouts.html">Rollouts</a>
+          <button id="regenBtn">Regenerate</button>
+          <button id="clearAllBtn">Clear all</button>
+          <div id="status" class="status"></div>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="appGrid">
+          <section class="leftCol">
+            <div class="panel boardPanel">
+              <div class="panelHeader">
+                <div class="panelTitle">Board</div>
+                <div class="rowButtons">
+                  <button class="panelBtn" id="clearAllBtn2">Clear all</button>
+                </div>
+              </div>
+
+              <div class="board">
+                <div class="boardRow">
+                  <div class="slots" id="slotsTop"></div>
+                </div>
+                <div class="boardRow">
+                  <div class="slots" id="slotsMiddle"></div>
+                </div>
+                <div class="boardRow">
+                  <div class="slots" id="slotsBottom"></div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="panel dealPanel">
+              <div class="panelHeader">
+                <div class="panelTitle">Deal / Recommendations</div>
+                <div class="rowButtons">
+                  <label class="deal0Label" for="deal0Rollouts">R0 rollouts</label>
+                  <input id="deal0Rollouts" class="deal0Input" type="number" min="10" max="2000" step="10" value="200" />
+                  <label class="deal0Label" for="deal0TopK">Top-K</label>
+                  <input id="deal0TopK" class="deal0Input deal0InputSmall" type="number" min="1" max="232" step="1" value="16" />
+                  <label class="deal0Label" for="strictLateDead">Late strict</label>
+                  <input id="strictLateDead" type="checkbox" />
+                  <label class="deal0Label" for="deadLambda">Dead λ</label>
+                  <input id="deadLambda" class="deal0Input deal0InputSmall" type="number" min="0" max="500" step="5" value="60" />
+                  <button class="panelBtn" id="deal0Btn">Deal initial 5 (rollout)</button>
+                  <button class="panelBtn" id="dealBtn">Deal round cards</button>
+                  <button class="panelBtn" id="dealAutoBtn">Deal + auto</button>
+                </div>
+              </div>
+              <div id="dealtWrap" class="dealtWrap hidden">
+                <div class="dealtLabel">Dealt</div>
+                <div id="dealtCards" class="dealtCards"></div>
+              </div>
+              <div class="recRow">
+                <textarea id="recText" class="stateText" readonly></textarea>
+                <button class="panelBtn" id="copyRecBtn">Copy log</button>
+              </div>
+              <div id="finalScore" class="finalScore hidden"></div>
+            </div>
+          </section>
+
+          <section class="rightCol">
+            <div class="triple">
+              <section class="hand" id="handTop">
+                <div class="handHeader">
+                  <div class="handTitle">Top heatmap</div>
+                </div>
+                <div id="gridTop" class="grid"></div>
+              </section>
+
+              <section class="hand" id="handMiddle">
+                <div class="handHeader">
+                  <div class="handTitle">Middle heatmap</div>
+                </div>
+                <div id="gridMiddle" class="grid"></div>
+              </section>
+
+              <section class="hand" id="handBottom">
+                <div class="handHeader">
+                  <div class="handTitle">Bottom heatmap</div>
+                </div>
+                <div id="gridBottom" class="grid"></div>
+              </section>
+
+              <section class="hand discardHand" id="handDiscard">
+                <div class="handHeader">
+                  <div class="handTitle">Discard</div>
+                </div>
+                <div id="gridDiscard" class="grid discardGrid"></div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <div id="tooltip" class="tooltip hidden"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

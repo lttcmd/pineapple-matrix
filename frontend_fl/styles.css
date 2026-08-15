@@ -1,0 +1,103 @@
+/* This file is intentionally small: the FL app reuses the main site's theme via /static/styles.css.
+   These are only layout tweaks + FL-specific UI elements. */
+
+.flLayout {
+  display: grid;
+  grid-template-columns: minmax(420px, 520px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.flCounter {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.flSubTitle {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.flScoreBox {
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(20, 26, 34, 0.35);
+}
+
+.flScoreLine {
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.flScoreSub {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.flBoard {
+  margin-top: 10px;
+}
+
+/* Use larger cards for the solved FL board */
+.flBoard .slots {
+  gap: 2px;
+}
+
+.flBoard .slotsTop {
+  grid-template-columns: repeat(3, var(--boardCardW));
+}
+.flBoard .slotsMiddle,
+.flBoard .slotsBottom {
+  grid-template-columns: repeat(5, var(--boardCardW));
+}
+
+.flBoard .slotCardLike {
+  width: var(--boardCardW);
+  aspect-ratio: 5 / 7;
+}
+
+/* 52-card picker grid: reuse the main `.card` styling, just set grid size. */
+.flDeckGrid {
+  display: grid;
+  grid-template-columns: repeat(13, var(--heatCardW));
+  gap: var(--cardGap);
+  justify-content: start;
+}
+
+/* Distinguish the discard in the deck picker without changing theme colors too much */
+.flDeckGrid .card.discard {
+  outline: 2px solid rgba(255, 107, 107, 0.85);
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.15);
+}
+
+/* The FL app uses `.card` from main CSS; it doesn’t have `.id` by default, so keep it subtle. */
+.flDeckGrid .card .id {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .flLayout {
+    grid-template-columns: 1fr;
+  }
+  .flDeckGrid {
+    grid-template-columns: repeat(13, var(--heatCardW));
+  }
+}
+
+@media (max-width: 720px) {
+  .flDeckGrid {
+    grid-template-columns: repeat(9, var(--heatCardW));
+  }
+}
+
+@media (max-width: 520px) {
+  .flDeckGrid {
+    grid-template-columns: repeat(6, var(--heatCardW));
+  }
+}
+

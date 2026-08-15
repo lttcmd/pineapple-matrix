@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Round 4 Placement</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="round1Page round4Page">
+    <div class="app">
+      <header class="header">
+        <div class="controls">
+          <a class="panelBtn" href="/">← Back to main</a>
+          <div class="panelTitle" style="flex: 0 0 auto;">Round 4 Placement (final)</div>
+          <label class="deal0Label" for="seedInput">Seed</label>
+          <input id="seedInput" class="deal0Input deal0InputSmall" type="number" step="1" value="123" />
+          <button class="panelBtn" id="seedBtn">R0 from seed</button>
+          <button class="panelBtn" id="autoR1Btn">Auto Round 1 (best)</button>
+          <button class="panelBtn" id="autoR2Btn">Auto Round 2 (best)</button>
+          <button class="panelBtn" id="autoR3Btn">Auto Round 3 (best)</button>
+          <button class="panelBtn" id="dealBtn">Deal Round 4</button>
+          <button class="panelBtn" id="solveBtn">Solve Round 4</button>
+          <button class="panelBtn" id="clearBtn">Clear</button>
+          <div id="status" class="status"></div>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="appGrid" style="grid-template-columns: minmax(420px, 620px) minmax(0, 1fr);">
+          <section class="leftCol">
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Board (current)</div>
+                <div class="hint">Updates as each round is applied</div>
+              </div>
+              <div class="board">
+                <div class="boardRow">
+                  <div class="slots slotsTop" id="rowTop"></div>
+                </div>
+                <div class="boardRow">
+                  <div class="slots slotsMiddle" id="rowMiddle"></div>
+                </div>
+                <div class="boardRow">
+                  <div class="slots slotsBottom" id="rowBottom"></div>
+                </div>
+              </div>
+              <div style="display: grid; gap: 8px; margin-top: 10px;">
+                <input id="topInput" class="deal0Input" placeholder="Top ids (comma-separated)" />
+                <input id="middleInput" class="deal0Input" placeholder="Middle ids (comma-separated)" />
+                <input id="bottomInput" class="deal0Input" placeholder="Bottom ids (comma-separated)" />
+                <input id="discardInput" class="deal0Input" placeholder="Discard ids (comma-separated)" />
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Deal</div>
+                <div class="hint">Round 4 deal (3 cards)</div>
+              </div>
+              <input id="dealInput" class="deal0Input" placeholder="Deal ids (comma-separated)" />
+              <div id="dealCards" class="dealtCards" style="margin-top: 10px;"></div>
+            </div>
+          </section>
+
+          <section class="rightCol">
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Candidates (all arrangements)</div>
+                <div class="hint">Sorted by total score (royalties), foul = -6</div>
+              </div>
+              <div id="candidateList" class="round4CandGrid"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/static/round4.js"></script>
+  </body>
+</html>

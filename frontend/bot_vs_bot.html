@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bot vs Bot</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <style>
+      .bvbGrid {
+        display: grid;
+        grid-template-columns: 1fr 260px 1fr;
+        gap: 14px;
+        padding: 14px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .bvbBotPanel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .bvbBotHeader {
+        background: #0e1116;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .bvbBotName {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .bvbBotName.nameA { color: #6aa6ff; }
+      .bvbBotName.nameB { color: #f0a040; }
+
+      .bvbBotHandScore {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .bvbBotBody {
+        padding: 10px 12px;
+      }
+
+      .bvbBoard {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .bvbRow {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+
+      .bvbRowLabel {
+        font-size: 0.7rem;
+        color: var(--muted);
+        width: 36px;
+        flex-shrink: 0;
+      }
+
+      .bvbSlots {
+        display: flex;
+        gap: 5px;
+      }
+
+      .bvbSlot {
+        width: 52px;
+        height: 72px;
+        background: #0e1116;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .bvbSlot .slotCard {
+        width: 46px;
+        height: 66px;
+        font-size: 0.8rem;
+      }
+
+      .bvbDealt {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+
+      .bvbDealtLabel {
+        font-size: 0.7rem;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .bvbDealtCards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .bvbScoreBlock {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        font-size: 0.78rem;
+      }
+
+      .bvbScoreBlock .scoreLine {
+        display: flex;
+        justify-content: space-between;
+        padding: 1px 0;
+      }
+
+      /* Centre panel */
+      .bvbCentrePanel {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .bvbDealPanel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+      }
+
+      .bvbDealPanelTitle {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .bvbDealCards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        min-height: 40px;
+      }
+
+      .bvbActionLog {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        flex: 1;
+        min-height: 100px;
+        overflow-y: auto;
+      }
+
+      .bvbLogLine {
+        font-size: 0.73rem;
+        color: var(--muted);
+        padding: 2px 0;
+        border-bottom: 1px solid #1a2030;
+      }
+
+      .bvbLogLine.logA { color: #6aa6ff; }
+      .bvbLogLine.logB { color: #f0a040; }
+      .bvbLogLine.logScore { color: #a0e0a0; font-weight: 600; }
+
+      /* Stats bar */
+      .bvbStatsBar {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 18px;
+        margin: 0 14px 14px;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+      }
+
+      .bvbStat {
+        text-align: center;
+      }
+
+      .bvbStatLabel {
+        font-size: 0.68rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .bvbStatVal {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-top: 2px;
+      }
+
+      .bvbStatVal.statA { color: #6aa6ff; }
+      .bvbStatVal.statB { color: #f0a040; }
+      .bvbStatVal.statGood { color: #a0e0a0; }
+      .bvbStatVal.statBad  { color: #e07070; }
+
+      /* FL badge */
+      .flBadge {
+        background: #c8a000;
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 4px;
+        letter-spacing: 0.04em;
+      }
+
+      /* Hand history */
+      .bvbHistoryPanel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        margin: 0 14px 14px;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+        max-height: 220px;
+        overflow-y: auto;
+      }
+
+      .bvbHistTitle {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .bvbHistRow {
+        display: grid;
+        grid-template-columns: 36px 1fr 1fr 80px 80px 60px 60px;
+        gap: 8px;
+        font-size: 0.73rem;
+        padding: 3px 0;
+        border-bottom: 1px solid #1a2030;
+        color: var(--text);
+      }
+
+      .bvbHistRow.histHeader {
+        color: var(--muted);
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-weight: 600;
+      }
+
+      .bvbFlBanner {
+        background: linear-gradient(90deg, #7a5200, #c8a000, #7a5200);
+        color: #fff;
+        text-align: center;
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 6px 16px;
+        border-bottom: 2px solid #f0c000;
+        animation: flPulse 2s ease-in-out infinite;
+        display: none;
+      }
+
+      @keyframes flPulse { 0%, 100% { opacity:1; } 50% { opacity:0.85; } }
+    </style>
+  </head>
+  <body class="playPage">
+    <div class="app">
+      <header class="header">
+        <div class="controls">
+          <a class="panelBtn" href="/">← Back</a>
+          <div class="panelTitle" style="flex:0 0 auto;">P1 vs P2</div>
+          <span style="font-size:0.78em;padding:3px 10px;border-radius:4px;background:#1a2a3a;color:#adf;border:1px solid #2a4a6a;">P1 = Model 🧠 &nbsp;|&nbsp; P2 = Heuristic</span>
+          <button class="panelBtn" id="dealBtn" style="background:#2a6a2a;">DEAL HAND</button>
+          <button class="panelBtn" id="playFullBtn" style="background:#1a5a3a;">DEAL + PLAY ALL</button>
+          <button class="panelBtn" id="nextRoundBtn" disabled>NEXT ROUND</button>
+          <button class="panelBtn" id="playAllBtn" disabled>PLAY ALL</button>
+          <button class="panelBtn" id="nextHandBtn" disabled>NEW HAND</button>
+          <div id="status" class="status"></div>
+        </div>
+      </header>
+
+      <div id="flBanner" class="bvbFlBanner"></div>
+
+      <main class="main" style="padding:0;">
+        <div class="bvbGrid">
+
+          <!-- Bot A -->
+          <div class="bvbBotPanel" id="panelA">
+            <div class="bvbBotHeader">
+              <span class="bvbBotName nameA">🧠 P1 Model</span>
+              <span id="scoreTagA" class="bvbBotHandScore"></span>
+            </div>
+            <div class="bvbBotBody">
+              <div class="bvbBoard">
+                <div class="bvbRow">
+                  <div class="bvbRowLabel">Top</div>
+                  <div class="bvbSlots" id="aTop"></div>
+                </div>
+                <div class="bvbRow">
+                  <div class="bvbRowLabel">Middle</div>
+                  <div class="bvbSlots" id="aMiddle"></div>
+                </div>
+                <div class="bvbRow">
+                  <div class="bvbRowLabel">Bottom</div>
+                  <div class="bvbSlots" id="aBottom"></div>
+                </div>
+              </div>
+              <div class="bvbDealt">
+                <div class="bvbDealtLabel">P1 placed from shared deal</div>
+                <div class="bvbDealtCards" id="aDealt"></div>
+              </div>
+              <div id="aDiscardWrap" class="bvbDealt" style="display:none;">
+                <div class="bvbDealtLabel">Discarded</div>
+                <div class="bvbDealtCards" id="aDiscard"></div>
+              </div>
+              <div id="aScoreBlock" class="bvbScoreBlock" style="display:none;"></div>
+            </div>
+          </div>
+
+          <!-- Centre -->
+          <div class="bvbCentrePanel">
+            <div class="bvbDealPanel">
+              <div class="bvbDealPanelTitle" id="roundLabel">Round 0</div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-bottom:6px;" id="roundDesc">Both bots get the same cards — press DEAL HAND</div>
+              <div style="font-size:0.7rem;color:#6aa6ff;margin-top:4px;">Shared deal this round:</div>
+              <div class="bvbDealtCards" id="sharedDealCards" style="margin-top:4px;"></div>
+            </div>
+
+            <div class="bvbActionLog" id="actionLog">
+              <div style="color:var(--muted);font-size:0.75rem;">Action log will appear here...</div>
+            </div>
+          </div>
+
+          <!-- Bot B -->
+          <div class="bvbBotPanel" id="panelB">
+            <div class="bvbBotHeader">
+              <span class="bvbBotName nameB">P2 Heuristic</span>
+              <span id="scoreTagB" class="bvbBotHandScore"></span>
+            </div>
+            <div class="bvbBotBody">
+              <div class="bvbBoard">
+                <div class="bvbRow">
+                  <div class="bvbRowLabel">Top</div>
+                  <div class="bvbSlots" id="bTop"></div>
+                </div>
+                <div class="bvbRow">
+                  <div class="bvbRowLabel">Middle</div>
+                  <div class="bvbSlots" id="bMiddle"></div>
+                </div>
+                <div class="bvbRow">
+                  <div class="bvbRowLabel">Bottom</div>
+                  <div class="bvbSlots" id="bBottom"></div>
+                </div>
+              </div>
+              <div class="bvbDealt">
+                <div class="bvbDealtLabel">P2 placed from shared deal</div>
+                <div class="bvbDealtCards" id="bDealt"></div>
+              </div>
+              <div id="bDiscardWrap" class="bvbDealt" style="display:none;">
+                <div class="bvbDealtLabel">Discarded</div>
+                <div class="bvbDealtCards" id="bDiscard"></div>
+              </div>
+              <div id="bScoreBlock" class="bvbScoreBlock" style="display:none;"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Stats bar -->
+        <div class="bvbStatsBar">
+          <div class="bvbStat">
+            <div class="bvbStatLabel">Hands</div>
+            <div class="bvbStatVal" id="statHands">0</div>
+          </div>
+          <div class="bvbStat">
+            <div class="bvbStatLabel">P1 avg</div>
+            <div class="bvbStatVal statA" id="statAvgA">—</div>
+          </div>
+          <div class="bvbStat">
+            <div class="bvbStatLabel">P2 avg</div>
+            <div class="bvbStatVal statB" id="statAvgB">—</div>
+          </div>
+          <div class="bvbStat">
+            <div class="bvbStatLabel">P1 royalties</div>
+            <div class="bvbStatVal statA" id="statRoyA">—</div>
+          </div>
+          <div class="bvbStat">
+            <div class="bvbStatLabel">P2 royalties</div>
+            <div class="bvbStatVal statB" id="statRoyB">—</div>
+          </div>
+          <div class="bvbStat">
+            <div class="bvbStatLabel">P1 foul %</div>
+            <div class="bvbStatVal" id="statFoulA">—</div>
+          </div>
+          <div class="bvbStat">
+            <div class="bvbStatLabel">P2 foul %</div>
+            <div class="bvbStatVal" id="statFoulB">—</div>
+          </div>
+          <div class="bvbStat">
+            <div class="bvbStatLabel">P1 FL %</div>
+            <div class="bvbStatVal statGood" id="statFlA">—</div>
+          </div>
+          <div class="bvbStat">
+            <div class="bvbStatLabel">P2 FL %</div>
+            <div class="bvbStatVal statGood" id="statFlB">—</div>
+          </div>
+          <div class="bvbStat">
+            <div class="bvbStatLabel">P1 total</div>
+            <div class="bvbStatVal statA" id="statTotA">+0</div>
+          </div>
+          <div class="bvbStat">
+            <div class="bvbStatLabel">P2 total</div>
+            <div class="bvbStatVal statB" id="statTotB">+0</div>
+          </div>
+        </div>
+
+        <!-- Hand history -->
+        <div class="bvbHistoryPanel">
+          <div class="bvbHistTitle">Hand History</div>
+          <div class="bvbHistRow histHeader">
+            <div>#</div>
+            <div>P1 Model board</div>
+            <div>P2 Heuristic board</div>
+            <div>P1 score</div>
+            <div>P2 score</div>
+            <div>P1 FL?</div>
+            <div>P2 FL?</div>
+          </div>
+          <div id="historyBody"></div>
+        </div>
+
+      </main>
+    </div>
+
+    <script src="/static/bot_vs_bot.js"></script>
+  </body>
+</html>

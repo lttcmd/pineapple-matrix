@@ -1,0 +1,11 @@
+# Web server
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# ML training — required for scripts/training/selfplay_learn.py
+torch
+numpy
+
+# C++ scoring extension (optional — only needed for the fast rollout engine)
+# Build with: pip install -e backend/poker/_scoring_ext/
+pybind11

@@ -1,0 +1,404 @@
+Resuming from C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Running baseline (50 1v1 heuristic games) to establish comparison point...
+  Baseline heuristic: avg_score=-2.230  roy_nonfoul=1.694  net_magnitude=5.22  foul=51.0%
+
+[resume-at-max] vnet_iters_active set to 28 -> immediate w=0.85
+======================================================================
+Self-play learning loop (real game scores as target) -- Ctrl+C to stop
+======================================================================
+
+Iteration 1  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 449.7s  avg_score=2.659  roy_nonfoul=3.495  net_mag=6.86  foul=8.8%  fl=3.9%  samples=10078
+  Train: 10078 samples x 6 epochs in 1.1s  loss=0.6781  score_mean=3.50  score_std=7.20
+  Score: 2.659 (baseline -2.230, delta +4.889) *** SCORE BEST ***
+  Foul:  8.8% (baseline 51.0%, delta -42.2pp) *** FOUL BEST ***
+  Iter total: 450.8s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 2  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 463.6s  avg_score=2.656  roy_nonfoul=3.450  net_mag=6.94  foul=8.4%  fl=4.0%  samples=10081
+  Train: 20159 samples x 6 epochs in 2.1s  loss=0.6673  score_mean=3.52  score_std=7.24
+  Score: 2.656 (baseline -2.230, delta +4.886)
+  Foul:  8.4% (baseline 51.0%, delta -42.6pp)
+  Iter total: 465.7s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 3  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 558.8s  avg_score=2.612  roy_nonfoul=3.699  net_mag=7.14  foul=11.2%  fl=3.8%  samples=10075
+  Train: 30234 samples x 6 epochs in 2.6s  loss=0.6657  score_mean=3.49  score_std=7.28
+  Score: 2.612 (baseline -2.230, delta +4.842)
+  Foul:  11.2% (baseline 51.0%, delta -39.8pp)
+  Iter total: 561.4s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 4  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 581.4s  avg_score=2.596  roy_nonfoul=3.499  net_mag=7.30  foul=9.5%  fl=3.5%  samples=10070
+  Train: 40304 samples x 6 epochs in 5.0s  loss=0.6754  score_mean=3.46  score_std=7.22
+  Score: 2.596 (baseline -2.230, delta +4.826)
+  Foul:  9.5% (baseline 51.0%, delta -41.5pp)
+  Iter total: 586.4s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 5  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 605.6s  avg_score=2.660  roy_nonfoul=3.580  net_mag=7.33  foul=9.6%  fl=3.4%  samples=10067
+  Train: 50371 samples x 6 epochs in 11.6s  loss=0.6703  score_mean=3.44  score_std=7.15
+  Score: 2.660 (baseline -2.230, delta +4.890)
+  Foul:  9.6% (baseline 51.0%, delta -41.4pp)
+  Iter total: 617.2s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 6  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 526.5s  avg_score=2.747  roy_nonfoul=3.671  net_mag=7.36  foul=9.6%  fl=4.0%  samples=10079
+  Train: 50372 samples x 6 epochs in 5.3s  loss=0.6726  score_mean=3.47  score_std=7.18
+  Score: 2.747 (baseline -2.230, delta +4.977) *** SCORE BEST ***
+  Foul:  9.6% (baseline 51.0%, delta -41.5pp)
+  Iter total: 531.8s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 7  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 632.9s  avg_score=2.582  roy_nonfoul=3.546  net_mag=6.99  foul=10.1%  fl=3.8%  samples=10075
+  Train: 50366 samples x 6 epochs in 5.7s  loss=0.6815  score_mean=3.44  score_std=7.15
+  Score: 2.582 (baseline -2.230, delta +4.812)
+  Foul:  10.1% (baseline 51.0%, delta -40.9pp)
+  Iter total: 638.6s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 8  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 536.6s  avg_score=2.668  roy_nonfoul=3.552  net_mag=7.14  foul=9.2%  fl=3.9%  samples=10078
+  Train: 50369 samples x 6 epochs in 5.1s  loss=0.6801  score_mean=3.46  score_std=7.11
+  Score: 2.668 (baseline -2.230, delta +4.899)
+  Foul:  9.2% (baseline 51.0%, delta -41.8pp)
+  Iter total: 541.7s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 9  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 517.7s  avg_score=2.789  roy_nonfoul=3.616  net_mag=7.18  foul=8.6%  fl=3.6%  samples=10072
+  Train: 50371 samples x 6 epochs in 5.7s  loss=0.6795  score_mean=3.50  score_std=7.13
+  Score: 2.789 (baseline -2.230, delta +5.019)
+  Foul:  8.6% (baseline 51.0%, delta -42.4pp)
+  Iter total: 523.4s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 10  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 557.0s  avg_score=2.613  roy_nonfoul=3.771  net_mag=7.47  foul=11.8%  fl=4.2%  samples=10085
+  Train: 50389 samples x 6 epochs in 5.7s  loss=0.6824  score_mean=3.53  score_std=7.30
+  Score: 2.613 (baseline -2.230, delta +4.843)
+  Foul:  11.8% (baseline 51.0%, delta -39.1pp)
+  Iter total: 562.7s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 11  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 544.1s  avg_score=2.708  roy_nonfoul=3.839  net_mag=7.36  foul=11.5%  fl=4.0%  samples=10080
+  Train: 50390 samples x 6 epochs in 5.4s  loss=0.6787  score_mean=3.52  score_std=7.35
+  Score: 2.708 (baseline -2.230, delta +4.938)
+  Foul:  11.5% (baseline 51.0%, delta -39.5pp)
+  Iter total: 549.5s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 12  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 551.5s  avg_score=2.558  roy_nonfoul=3.680  net_mag=7.23  foul=11.6%  fl=3.6%  samples=10073
+  Train: 50388 samples x 6 epochs in 7.4s  loss=0.6728  score_mean=3.51  score_std=7.39
+  Score: 2.558 (baseline -2.230, delta +4.787)
+  Foul:  11.6% (baseline 51.0%, delta -39.4pp)
+  Iter total: 559.0s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 13  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 689.4s  avg_score=2.560  roy_nonfoul=3.694  net_mag=7.22  foul=11.7%  fl=4.2%  samples=10084
+  Train: 50394 samples x 6 epochs in 8.8s  loss=0.6774  score_mean=3.50  score_std=7.47
+  Score: 2.560 (baseline -2.230, delta +4.790)
+  Foul:  11.7% (baseline 51.0%, delta -39.3pp)
+  Iter total: 698.2s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 14  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 717.3s  avg_score=2.670  roy_nonfoul=3.660  net_mag=7.41  foul=10.2%  fl=4.4%  samples=10088
+  Train: 50410 samples x 6 epochs in 8.4s  loss=0.6742  score_mean=3.52  score_std=7.57
+  Score: 2.670 (baseline -2.230, delta +4.900)
+  Foul:  10.2% (baseline 51.0%, delta -40.8pp)
+  Iter total: 725.7s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 15  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 835.5s  avg_score=2.607  roy_nonfoul=3.573  net_mag=7.12  foul=10.1%  fl=3.8%  samples=10076
+  Train: 50401 samples x 6 epochs in 19.3s  loss=0.6749  score_mean=3.50  score_std=7.49
+  Score: 2.607 (baseline -2.230, delta +4.837)
+  Foul:  10.1% (baseline 51.0%, delta -40.9pp)
+  Iter total: 854.8s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 16  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 813.5s  avg_score=2.588  roy_nonfoul=3.650  net_mag=7.39  foul=11.0%  fl=5.0%  samples=10099
+  Train: 50420 samples x 6 epochs in 6.7s  loss=0.6813  score_mean=3.52  score_std=7.57
+  Score: 2.588 (baseline -2.230, delta +4.819)
+  Foul:  11.0% (baseline 51.0%, delta -40.0pp)
+  Iter total: 820.2s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 17  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 826.8s  avg_score=2.783  roy_nonfoul=3.769  net_mag=7.39  foul=10.1%  fl=5.2%  samples=10104
+  Train: 50451 samples x 6 epochs in 7.8s  loss=0.6833  score_mean=3.63  score_std=7.68
+  Score: 2.783 (baseline -2.230, delta +5.013)
+  Foul:  10.1% (baseline 51.0%, delta -40.9pp)
+  Iter total: 834.6s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 18  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 698.0s  avg_score=2.611  roy_nonfoul=3.637  net_mag=7.43  foul=10.7%  fl=4.6%  samples=10092
+  Train: 50459 samples x 6 epochs in 8.5s  loss=0.6841  score_mean=3.65  score_std=7.70
+  Score: 2.611 (baseline -2.230, delta +4.841)
+  Foul:  10.7% (baseline 51.0%, delta -40.4pp)
+  Iter total: 706.5s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 19  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 845.6s  avg_score=2.848  roy_nonfoul=3.841  net_mag=7.51  foul=10.1%  fl=5.0%  samples=10100
+  Train: 50471 samples x 6 epochs in 12.8s  loss=0.6806  score_mean=3.71  score_std=7.77
+  Score: 2.848 (baseline -2.230, delta +5.078) *** SCORE BEST ***
+  Foul:  10.1% (baseline 51.0%, delta -40.9pp)
+  Iter total: 858.3s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 20  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 952.9s  avg_score=2.691  roy_nonfoul=3.716  net_mag=7.37  foul=10.6%  fl=5.5%  samples=10109
+  Train: 50504 samples x 6 epochs in 13.7s  loss=0.6822  score_mean=3.80  score_std=7.92
+  Score: 2.691 (baseline -2.230, delta +4.921)
+  Foul:  10.6% (baseline 51.0%, delta -40.5pp)
+  Iter total: 966.6s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 21  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 852.5s  avg_score=2.659  roy_nonfoul=3.746  net_mag=7.30  foul=11.2%  fl=5.0%  samples=10101
+  Train: 50506 samples x 6 epochs in 17.6s  loss=0.6788  score_mean=3.82  score_std=7.92
+  Score: 2.659 (baseline -2.230, delta +4.889)
+  Foul:  11.2% (baseline 51.0%, delta -39.9pp)
+  Iter total: 870.2s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 22  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 1124.7s  avg_score=2.654  roy_nonfoul=3.783  net_mag=7.20  foul=11.6%  fl=5.1%  samples=10102
+  Train: 50504 samples x 6 epochs in 54.3s  loss=0.6802  score_mean=3.79  score_std=7.93
+  Score: 2.654 (baseline -2.230, delta +4.883)
+  Foul:  11.6% (baseline 51.0%, delta -39.5pp)
+  Iter total: 1179.0s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 23  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 829.3s  avg_score=2.574  roy_nonfoul=3.804  net_mag=7.14  foul=12.6%  fl=5.2%  samples=10105
+  Train: 50517 samples x 6 epochs in 11.6s  loss=0.6796  score_mean=3.81  score_std=8.00
+  Score: 2.574 (baseline -2.230, delta +4.803)
+  Foul:  12.6% (baseline 51.0%, delta -38.5pp)
+  Iter total: 840.9s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 24  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 759.1s  avg_score=2.696  roy_nonfoul=3.765  net_mag=7.27  foul=10.9%  fl=5.0%  samples=10099
+  Train: 50516 samples x 6 epochs in 7.1s  loss=0.6814  score_mean=3.78  score_std=7.99
+  Score: 2.696 (baseline -2.230, delta +4.925)
+  Foul:  10.9% (baseline 51.0%, delta -40.0pp)
+  Iter total: 766.3s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 25  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 723.3s  avg_score=2.503  roy_nonfoul=3.636  net_mag=7.44  foul=11.8%  fl=4.6%  samples=10092
+  Train: 50499 samples x 6 epochs in 8.1s  loss=0.6831  score_mean=3.70  score_std=7.91
+  Score: 2.503 (baseline -2.230, delta +4.733)
+  Foul:  11.8% (baseline 51.0%, delta -39.2pp)
+  Iter total: 731.4s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 26  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 672.9s  avg_score=2.600  roy_nonfoul=3.556  net_mag=7.24  foul=10.0%  fl=4.6%  samples=10092
+  Train: 50490 samples x 6 epochs in 6.9s  loss=0.6823  score_mean=3.68  score_std=7.86
+  Score: 2.600 (baseline -2.230, delta +4.830)
+  Foul:  10.0% (baseline 51.0%, delta -41.0pp)
+  Iter total: 679.8s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 27  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 739.7s  avg_score=2.620  roy_nonfoul=3.835  net_mag=7.42  foul=12.3%  fl=5.2%  samples=10104
+  Train: 50492 samples x 6 epochs in 10.4s  loss=0.6806  score_mean=3.67  score_std=7.87
+  Score: 2.620 (baseline -2.230, delta +4.850)
+  Foul:  12.3% (baseline 51.0%, delta -38.6pp)
+  Iter total: 750.1s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 28  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 701.5s  avg_score=2.397  roy_nonfoul=3.725  net_mag=7.26  foul=13.7%  fl=4.8%  samples=10097
+  Train: 50484 samples x 6 epochs in 9.5s  loss=0.6889  score_mean=3.62  score_std=7.84
+  Score: 2.397 (baseline -2.230, delta +4.627)
+  Foul:  13.7% (baseline 51.0%, delta -37.4pp)
+  Iter total: 711.1s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 29  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 804.4s  avg_score=2.695  roy_nonfoul=3.931  net_mag=7.79  foul=12.4%  fl=6.0%  samples=10119
+  Train: 50504 samples x 6 epochs in 7.5s  loss=0.6884  score_mean=3.66  score_std=7.96
+  Score: 2.695 (baseline -2.230, delta +4.925)
+  Foul:  12.4% (baseline 51.0%, delta -38.5pp)
+  Iter total: 811.9s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 30  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 786.4s  avg_score=2.417  roy_nonfoul=3.805  net_mag=7.54  foul=14.2%  fl=6.4%  samples=10128
+  Train: 50540 samples x 6 epochs in 6.7s  loss=0.6934  score_mean=3.72  score_std=8.19
+  Score: 2.417 (baseline -2.230, delta +4.647)
+  Foul:  14.2% (baseline 51.0%, delta -36.9pp)
+  Iter total: 793.1s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 31  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 674.2s  avg_score=2.619  roy_nonfoul=3.745  net_mag=7.42  foul=11.6%  fl=5.0%  samples=10101
+  Train: 50549 samples x 6 epochs in 8.6s  loss=0.6938  score_mean=3.74  score_std=8.24
+  Score: 2.619 (baseline -2.230, delta +4.849)
+  Foul:  11.6% (baseline 51.0%, delta -39.5pp)
+  Iter total: 682.8s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 32  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 717.8s  avg_score=2.534  roy_nonfoul=3.644  net_mag=7.34  foul=11.5%  fl=5.2%  samples=10103
+  Train: 50548 samples x 6 epochs in 8.0s  loss=0.6962  score_mean=3.72  score_std=8.24
+  Score: 2.534 (baseline -2.230, delta +4.764)
+  Foul:  11.5% (baseline 51.0%, delta -39.5pp)
+  Iter total: 725.8s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 33  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 809.4s  avg_score=2.554  roy_nonfoul=3.676  net_mag=7.59  foul=11.6%  fl=6.2%  samples=10124
+  Train: 50575 samples x 6 epochs in 7.7s  loss=0.6834  score_mean=3.81  score_std=8.35
+  Score: 2.554 (baseline -2.230, delta +4.784)
+  Foul:  11.6% (baseline 51.0%, delta -39.4pp)
+  Iter total: 817.2s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 34  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 706.3s  avg_score=2.467  roy_nonfoul=3.568  net_mag=7.29  foul=11.5%  fl=5.0%  samples=10101
+  Train: 50557 samples x 6 epochs in 7.8s  loss=0.6872  score_mean=3.73  score_std=8.19
+  Score: 2.467 (baseline -2.230, delta +4.697)
+  Foul:  11.5% (baseline 51.0%, delta -39.5pp)
+  Iter total: 714.1s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 35  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 833.7s  avg_score=2.590  roy_nonfoul=3.755  net_mag=7.46  foul=11.9%  fl=5.4%  samples=10108
+  Train: 50537 samples x 6 epochs in 12.9s  loss=0.6837  score_mean=3.72  score_std=8.07
+  Score: 2.590 (baseline -2.230, delta +4.819)
+  Foul:  11.9% (baseline 51.0%, delta -39.0pp)
+  Iter total: 846.6s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 36  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 1011.3s  avg_score=2.476  roy_nonfoul=3.799  net_mag=7.40  foul=13.5%  fl=5.2%  samples=10104
+  Train: 50540 samples x 6 epochs in 13.6s  loss=0.6878  score_mean=3.70  score_std=8.08
+  Score: 2.476 (baseline -2.230, delta +4.706)
+  Foul:  13.5% (baseline 51.0%, delta -37.5pp)
+  Iter total: 1024.9s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 37  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 942.7s  avg_score=2.481  roy_nonfoul=3.627  net_mag=7.32  foul=11.9%  fl=5.7%  samples=10114
+  Train: 50551 samples x 6 epochs in 11.8s  loss=0.6815  score_mean=3.71  score_std=8.13
+  Score: 2.481 (baseline -2.230, delta +4.711)
+  Foul:  11.9% (baseline 51.0%, delta -39.1pp)
+  Iter total: 954.5s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 38  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 826.2s  avg_score=2.421  roy_nonfoul=3.542  net_mag=7.36  foul=11.8%  fl=4.5%  samples=10090
+  Train: 50517 samples x 6 epochs in 7.7s  loss=0.6898  score_mean=3.61  score_std=7.96
+  Score: 2.421 (baseline -2.230, delta +4.651)
+  Foul:  11.8% (baseline 51.0%, delta -39.2pp)
+  Iter total: 833.9s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 39  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 895.6s  avg_score=2.534  roy_nonfoul=3.644  net_mag=7.33  foul=11.5%  fl=5.2%  samples=10103
+  Train: 50519 samples x 6 epochs in 11.0s  loss=0.6885  score_mean=3.63  score_std=7.99
+  Score: 2.534 (baseline -2.230, delta +4.764)
+  Foul:  11.5% (baseline 51.0%, delta -39.5pp)
+  Iter total: 906.6s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 40  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 823.4s  avg_score=2.593  roy_nonfoul=3.737  net_mag=7.38  foul=11.8%  fl=5.5%  samples=10109
+  Train: 50520 samples x 6 epochs in 7.6s  loss=0.6885  score_mean=3.63  score_std=7.97
+  Score: 2.593 (baseline -2.230, delta +4.823)
+  Foul:  11.8% (baseline 51.0%, delta -39.2pp)
+  Iter total: 830.9s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 41  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 824.6s  avg_score=2.708  roy_nonfoul=3.730  net_mag=7.60  foul=10.5%  fl=5.5%  samples=10109
+  Train: 50525 samples x 6 epochs in 12.7s  loss=0.6876  score_mean=3.69  score_std=7.99
+  Score: 2.708 (baseline -2.230, delta +4.938)
+  Foul:  10.5% (baseline 51.0%, delta -40.5pp)
+  Iter total: 837.3s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 42  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 735.2s  avg_score=2.586  roy_nonfoul=3.818  net_mag=7.57  foul=12.6%  fl=5.7%  samples=10114
+  Train: 50525 samples x 6 epochs in 6.9s  loss=0.6946  score_mean=3.71  score_std=8.01
+  Score: 2.586 (baseline -2.230, delta +4.816)
+  Foul:  12.6% (baseline 51.0%, delta -38.5pp)
+  Iter total: 742.2s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 43  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 638.1s  avg_score=2.412  roy_nonfoul=3.680  net_mag=7.56  foul=13.1%  fl=4.2%  samples=10084
+  Train: 50519 samples x 6 epochs in 5.9s  loss=0.6911  score_mean=3.70  score_std=8.00
+  Score: 2.412 (baseline -2.230, delta +4.642)
+  Foul:  13.1% (baseline 51.0%, delta -37.9pp)
+  Iter total: 644.0s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 44  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 809.2s  avg_score=2.553  roy_nonfoul=3.697  net_mag=7.38  foul=11.8%  fl=4.7%  samples=10094
+  Train: 50510 samples x 6 epochs in 9.1s  loss=0.6826  score_mean=3.68  score_std=7.97
+  Score: 2.553 (baseline -2.230, delta +4.783)
+  Foul:  11.8% (baseline 51.0%, delta -39.2pp)
+  Iter total: 818.3s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 45  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 957.4s  avg_score=2.664  roy_nonfoul=3.768  net_mag=7.26  foul=11.3%  fl=4.3%  samples=10087
+  Train: 50488 samples x 6 epochs in 8.2s  loss=0.6859  score_mean=3.65  score_std=7.87
+  Score: 2.664 (baseline -2.230, delta +4.894)
+  Foul:  11.3% (baseline 51.0%, delta -39.7pp)
+  Iter total: 965.6s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 46  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 756.0s  avg_score=2.521  roy_nonfoul=3.661  net_mag=7.34  foul=11.8%  fl=5.2%  samples=10103
+  Train: 50482 samples x 6 epochs in 6.5s  loss=0.6863  score_mean=3.60  score_std=7.84
+  Score: 2.521 (baseline -2.230, delta +4.751)
+  Foul:  11.8% (baseline 51.0%, delta -39.2pp)
+  Iter total: 762.4s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 47  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 671.9s  avg_score=2.599  roy_nonfoul=3.667  net_mag=7.47  foul=11.1%  fl=4.4%  samples=10088
+  Train: 50456 samples x 6 epochs in 6.6s  loss=0.6801  score_mean=3.54  score_std=7.72
+  Score: 2.599 (baseline -2.230, delta +4.829)
+  Foul:  11.1% (baseline 51.0%, delta -40.0pp)
+  Iter total: 678.5s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 48  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 668.8s  avg_score=2.619  roy_nonfoul=3.577  net_mag=7.09  foul=10.0%  fl=4.2%  samples=10085
+  Train: 50457 samples x 6 epochs in 6.5s  loss=0.6760  score_mean=3.59  score_std=7.68
+  Score: 2.619 (baseline -2.230, delta +4.849)
+  Foul:  10.0% (baseline 51.0%, delta -41.0pp)
+  Iter total: 675.3s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 49  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 739.4s  avg_score=2.527  roy_nonfoul=3.723  net_mag=7.19  foul=12.3%  fl=5.4%  samples=10108
+  Train: 50471 samples x 6 epochs in 6.6s  loss=0.6814  score_mean=3.61  score_std=7.75
+  Score: 2.527 (baseline -2.230, delta +4.757)
+  Foul:  12.3% (baseline 51.0%, delta -38.7pp)
+  Iter total: 746.0s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 50  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 63257.4s  avg_score=2.763  roy_nonfoul=3.907  net_mag=7.78  foul=11.6%  fl=5.3%  samples=10106
+  Train: 50490 samples x 6 epochs in 10.6s  loss=0.6762  score_mean=3.67  score_std=7.86
+  Score: 2.763 (baseline -2.230, delta +4.993)
+  Foul:  11.6% (baseline 51.0%, delta -39.5pp)
+  Iter total: 63268.1s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 51  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 1316.2s  avg_score=2.712  roy_nonfoul=3.789  net_mag=7.25  foul=11.0%  fl=5.3%  samples=10107
+  Train: 50494 samples x 6 epochs in 11.7s  loss=0.6696  score_mean=3.72  score_std=7.87
+  Score: 2.712 (baseline -2.230, delta +4.942)
+  Foul:  11.0% (baseline 51.0%, delta -40.0pp)
+  Iter total: 1327.8s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 52  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 1144.0s  avg_score=2.720  roy_nonfoul=3.749  net_mag=7.34  foul=10.6%  fl=6.3%  samples=10126
+  Train: 50532 samples x 6 epochs in 6.5s  loss=0.6710  score_mean=3.82  score_std=8.01
+  Score: 2.720 (baseline -2.230, delta +4.950)
+  Foul:  10.6% (baseline 51.0%, delta -40.5pp)
+  Iter total: 1150.5s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 53  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 766.0s  avg_score=2.491  roy_nonfoul=3.682  net_mag=7.47  foul=12.3%  fl=6.0%  samples=10119
+  Train: 50566 samples x 6 epochs in 6.3s  loss=0.6758  score_mean=3.88  score_std=8.25
+  Score: 2.491 (baseline -2.230, delta +4.721)
+  Foul:  12.3% (baseline 51.0%, delta -38.7pp)
+  Iter total: 772.3s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 54  policy=heuristic+vnet(k=15, w=0.85)
+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 1146.0s  avg_score=2.672  roy_nonfoul=3.599  net_mag=7.82  foul=9.7%  fl=4.0%  samples=10081
+  Train: 50478 samples x 6 epochs in 9.5s  loss=0.6775  score_mean=3.62  score_std=7.77
+  Score: 2.672 (baseline -2.230, delta +4.902)
+  Foul:  9.7% (baseline 51.0%, delta -41.4pp)
+  Iter total: 1155.5s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 55  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 662.3s  avg_score=2.700  roy_nonfoul=3.651  net_mag=7.37  foul=9.8%  fl=4.2%  samples=10085
+  Train: 50471 samples x 6 epochs in 6.5s  loss=0.6784  score_mean=3.63  score_std=7.73
+  Score: 2.700 (baseline -2.230, delta +4.930)
+  Foul:  9.8% (baseline 51.0%, delta -41.1pp)
+  Iter total: 668.9s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 56  policy=heuristic+vnet(k=15, w=0.85)
+  Play:  1000 games (2000 boards) in 660.6s  avg_score=2.579  roy_nonfoul=3.533  net_mag=7.29  foul=10.0%  fl=4.3%  samples=10086
+  Train: 50448 samples x 6 epochs in 6.7s  loss=0.6814  score_mean=3.57  score_std=7.63
+  Score: 2.579 (baseline -2.230, delta +4.809)
+  Foul:  10.0% (baseline 51.0%, delta -41.0pp)
+  Iter total: 667.3s -- checkpoint saved -> C:\Users\dylan\Documents\Programing\pineapple matrix\student model\models\value_net.pt
+
+Iteration 57  policy=heuristic+vnet(k=15, w=0.85)

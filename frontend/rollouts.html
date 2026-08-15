@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rollouts (R0 → R1)</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="rolloutsPage">
+    <div class="app">
+      <header class="header">
+        <div class="controls">
+          <a class="panelBtn" href="/">← Back to main</a>
+          <div class="panelTitle" style="flex: 0 0 auto;">Rollouts</div>
+          <label class="deal0Label" for="seedInput">Seed</label>
+          <input id="seedInput" class="deal0Input deal0InputSmall" type="number" step="1" value="123" />
+          <button class="panelBtn" id="seedBtn">Generate Round 0 (top 10)</button>
+          <button class="panelBtn" id="randomBtn">Random Round 0</button>
+          <button class="panelBtn" id="genR1Btn" disabled>Generate Round 1 for all</button>
+          <button class="panelBtn" id="clearBtn">Clear</button>
+          <div id="status" class="status"></div>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="appGrid rolloutsGrid">
+          <section class="leftCol">
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Round 0: top 10 boards</div>
+                <div class="hint">Click a board to focus it</div>
+              </div>
+              <div class="hint" style="margin-bottom: 8px;">Dealt 5:</div>
+              <div id="dealt5Cards" class="dealtCards"></div>
+              <div id="r0Grid" class="rolloutsR0Grid"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Round 1 deal (3 cards)</div>
+                <div class="hint">Same deal applied to all Round 0 boards</div>
+              </div>
+              <div id="dealCards" class="dealtCards"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Round 1: top 10 actions for each Round 0 board</div>
+                <div class="hint">100 candidates total (10×10)</div>
+              </div>
+              <div id="r1Wrap" class="rolloutsR1Wrap"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/static/rollouts.js"></script>
+  </body>
+</html>
+

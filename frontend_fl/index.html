@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fantasy Land Calculator</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/fl/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="controls">
+          <a class="panelBtn" href="/">← Back to main</a>
+          <div class="flCounter">Selected: <span id="selectedCount">0</span> / 14</div>
+          <button class="panelBtn" id="resetBtn">Reset</button>
+          <button class="panelBtn" id="calcBtn" disabled>Calculate</button>
+          <div id="status" class="status"></div>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="flLayout">
+          <section class="panel flResultPanel">
+            <div class="panelHeader">
+              <div class="panelTitle">Fantasy Land Calculator</div>
+              <div class="flSubTitle">Best set (maximize total royalties, non-foul)</div>
+            </div>
+
+            <div class="flScoreBox">
+              <div class="flScoreLine">Total royalties: <span id="totalRoy">—</span></div>
+              <div class="flScoreSub">Top: <span id="topRoy">—</span> (<span id="topDesc">—</span>)</div>
+              <div class="flScoreSub">Middle: <span id="midRoy">—</span> (<span id="midDesc">—</span>)</div>
+              <div class="flScoreSub">Bottom: <span id="botRoy">—</span> (<span id="botDesc">—</span>)</div>
+              <div class="flScoreSub">Discard: <span id="discardLabel">—</span></div>
+            </div>
+
+            <div class="board flBoard">
+              <div class="boardRow">
+                <div class="slots slotsTop" id="rowTop"></div>
+              </div>
+              <div class="boardRow">
+                <div class="slots slotsMiddle" id="rowMiddle"></div>
+              </div>
+              <div class="boardRow">
+                <div class="slots slotsBottom" id="rowBottom"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel flDeckPanel">
+            <div class="panelHeader">
+              <div class="panelTitle">Pick 14 cards</div>
+              <div class="hint">Click cards to select/deselect</div>
+            </div>
+            <div id="deckGrid" class="flDeckGrid"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/fl/static/app.js"></script>
+  </body>
+</html>
+

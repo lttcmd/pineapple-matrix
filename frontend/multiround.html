@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Round Labeling (R0 → R1 → R2)</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app round1Page multiRoundPage">
+      <header class="header">
+        <div class="controls">
+          <div>
+            Seed:
+            <input id="seedInput" type="number" min="0" step="1" value="123" />
+          </div>
+          <button id="randomSeedBtn">Random seed</button>
+          <button id="clearAllBtn">Clear all</button>
+          <div id="status" class="status"></div>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="appGrid">
+          <section class="leftCol">
+            <div class="panel boardPanel">
+              <div class="panelHeader">
+                <div class="panelTitle">Board (drag current round cards only)</div>
+              </div>
+              <div class="board">
+                <div class="boardRow"><div class="slots slotsTop" id="rowTop"></div></div>
+                <div class="boardRow"><div class="slots slotsMiddle" id="rowMiddle"></div></div>
+                <div class="boardRow"><div class="slots slotsBottom" id="rowBottom"></div></div>
+              </div>
+              <div class="manualBoard" style="margin-top: 10px">
+                <div class="manualRow">
+                  <div class="manualLab">Discard</div>
+                  <div id="discardTray" class="manualDrop"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Round 0</div>
+                <div class="rowButtons">
+                  <button class="panelBtn" id="r0GenerateBtn">Round0 generate</button>
+                  <button class="panelBtn" id="r0NoneBtn" disabled>None preferred</button>
+                  <button class="panelBtn" id="r0SubmitBtn" disabled>Round0 submit</button>
+                </div>
+              </div>
+              <div class="stateRow">
+                <textarea id="r0Note" class="stateText feedbackNoteText" placeholder="R0 notes (what was good/bad, why you changed it)"></textarea>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Round 1 (place 2, discard 1)</div>
+                <div class="rowButtons">
+                  <button class="panelBtn" id="r1GenerateBtn" disabled>Round1 generate</button>
+                  <button class="panelBtn" id="r1NoneBtn" disabled>None preferred</button>
+                  <button class="panelBtn" id="r1SubmitBtn" disabled>Round1 submit</button>
+                </div>
+              </div>
+              <div id="r1Hint" class="recText"></div>
+              <div class="stateRow">
+                <textarea id="r1Note" class="stateText feedbackNoteText" placeholder="R1 notes (what was good/bad, why you changed it)"></textarea>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Round 2 (place 2, discard 1)</div>
+                <div class="rowButtons">
+                  <button class="panelBtn" id="r2GenerateBtn" disabled>Round2 generate</button>
+                  <button class="panelBtn" id="r2NoneBtn" disabled>None preferred</button>
+                  <button class="panelBtn" id="r2SubmitBtn" disabled>Round2 submit</button>
+                </div>
+              </div>
+              <div id="r2Hint" class="recText"></div>
+              <div class="stateRow">
+                <textarea id="r2Note" class="stateText feedbackNoteText" placeholder="R2 notes (what was good/bad, why you changed it)"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="rightCol">
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Top-9 candidates</div>
+              </div>
+              <div class="recText">
+                Click a candidate to APPLY it to the board (single selection).
+              </div>
+              <div id="candTitle" class="panelTitle" style="margin-top: 10px">Round 0 candidates</div>
+              <div id="candidateList" class="round1CandGrid"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Debug</div>
+                <div class="rowButtons">
+                  <button class="panelBtn" id="copyDebugBtn">Copy</button>
+                </div>
+              </div>
+              <textarea id="debugText" class="stateText" readonly></textarea>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <script src="/static/multiround.js"></script>
+    </div>
+  </body>
+</html>
+

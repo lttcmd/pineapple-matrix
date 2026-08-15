@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Round 2 Placement</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="round1Page">
+    <div class="app">
+      <header class="header">
+        <div class="controls">
+          <a class="panelBtn" href="/">← Back to main</a>
+          <div class="panelTitle" style="flex: 0 0 auto;">Round 2 Placement</div>
+          <label class="deal0Label" for="seedInput">Seed</label>
+          <input id="seedInput" class="deal0Input deal0InputSmall" type="number" step="1" value="123" />
+          <button class="panelBtn" id="seedBtn">R0 from seed</button>
+          <button class="panelBtn" id="randomBtn">Random R0 + Set</button>
+          <button class="panelBtn" id="autoR1Btn" disabled>Auto Round 1 (best)</button>
+          <button class="panelBtn" id="dealBtn" disabled>Deal Round 2</button>
+          <button class="panelBtn" id="solveBtn" disabled>Solve Round 2</button>
+          <button class="panelBtn" id="clearBtn">Clear</button>
+          <div id="status" class="status"></div>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="appGrid" style="grid-template-columns: minmax(420px, 620px) minmax(0, 1fr);">
+          <section class="leftCol">
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Board (after Round 1)</div>
+                <div class="hint">Top / Middle / Bottom</div>
+              </div>
+              <div class="board">
+                <div class="boardRow">
+                  <div class="slots slotsTop" id="rowTop"></div>
+                </div>
+                <div class="boardRow">
+                  <div class="slots slotsMiddle" id="rowMiddle"></div>
+                </div>
+                <div class="boardRow">
+                  <div class="slots slotsBottom" id="rowBottom"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Round 2 deal (3 cards)</div>
+                <div class="hint">Will be solved into place2 + discard1</div>
+              </div>
+              <div id="dealCards" class="dealtCards"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Preview (active candidate)</div>
+                <div class="hint">After applying the candidate action</div>
+              </div>
+              <div class="board">
+                <div class="boardRow">
+                  <div class="slots slotsTop" id="prevTop"></div>
+                </div>
+                <div class="boardRow">
+                  <div class="slots slotsMiddle" id="prevMiddle"></div>
+                </div>
+                <div class="boardRow">
+                  <div class="slots slotsBottom" id="prevBottom"></div>
+                </div>
+              </div>
+              <div class="hint" id="prevDiscard" style="margin-top: 10px;"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Why (debug)</div>
+                <button class="panelBtn" id="copyStatsBtn">Copy</button>
+              </div>
+              <textarea id="statsText" class="stateText" readonly></textarea>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Feedback</div>
+                <div class="hint">Select 1–3 acceptable candidate actions (blue) → save</div>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center; margin-top: 10px;">
+                <button class="panelBtn" id="clearAcceptableBtn" disabled>Clear</button>
+                <button class="panelBtn" id="saveFeedbackBtn" disabled>Save acceptable</button>
+                <button class="panelBtn" id="noneTop9Btn" disabled>None in top 9</button>
+                <div class="hint" id="feedbackHint" style="flex: 1 1 auto;"></div>
+              </div>
+              <div id="acceptableWrap" class="acceptableWrap">
+                <div class="acceptableHdr">
+                  <div class="hint" id="acceptableCount">Acceptable: 0 / 3</div>
+                </div>
+                <div id="acceptableList" class="acceptableList"></div>
+              </div>
+              <textarea id="feedbackNote" class="stateText feedbackNoteText" placeholder="Optional note"></textarea>
+            </div>
+          </section>
+
+          <section class="rightCol">
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">How to use</div>
+              </div>
+              <div class="hint" style="line-height: 18px;">
+                1) Deal an initial 5 (Round 0) to set the starting board<br />
+                2) Auto Round 1 (best action) to reach a Round 2 starting board<br />
+                3) Deal Round 2 (3 cards)<br />
+                4) Solve to get top 10 actions (place2 + discard1)<br />
+                5) Click 1–3 acceptable actions (blue) and save feedback
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelHeader">
+                <div class="panelTitle">Top 9 candidates (Round 2)</div>
+                <div class="hint">Click to select (blue), click again to unselect</div>
+              </div>
+              <div id="candidateList" class="round1CandGrid"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/static/round2.js"></script>
+  </body>
+</html>
+
